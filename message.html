@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Message Display</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 60px auto;
+      padding: 0 20px;
+      background: #f5f5f5;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+
+    .options {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .options label {
+      font-weight: normal;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 24px;
+      font-size: 1rem;
+      background: #333;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #555;
+    }
+
+    #output {
+      margin-top: 32px;
+      padding: 20px;
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 1.4rem;
+      min-height: 60px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Message Display</h1>
+
+  <div class="form-group">
+    <label for="messageInput">Message</label>
+    <input type="text" id="messageInput" placeholder="Type your message here..." />
+  </div>
+
+  <div class="form-group">
+    <label>Font Color</label>
+    <div class="options">
+      <label><input type="radio" name="color" value="blue" checked> Blue</label>
+      <label><input type="radio" name="color" value="red"> Red</label>
+      <label><input type="radio" name="color" value="green"> Green</label>
+      <label><input type="radio" name="color" value="gold"> Yellow</label>
+      <label><input type="radio" name="color" value="purple"> Purple</label>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>Font</label>
+    <div class="options">
+      <label><input type="radio" name="font" value="Arial, sans-serif" checked> Arial</label>
+      <label><input type="radio" name="font" value="'Apto', sans-serif"> Apto</label>
+    </div>
+  </div>
+
+  <button onclick="displayMessage()">Display Message</button>
+
+  <div id="output"></div>
+
+  <script>
+    function displayMessage() {
+      const message = document.getElementById('messageInput').value.trim();
+      const color = document.querySelector('input[name="color"]:checked').value;
+      const font = document.querySelector('input[name="font"]:checked').value;
+      const output = document.getElementById('output');
+
+      if (!message) {
+        alert('Please enter a message.');
+        return;
+      }
+
+      output.textContent = message;
+      output.style.color = color;
+      output.style.fontFamily = font;
+      output.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
